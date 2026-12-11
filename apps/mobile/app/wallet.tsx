@@ -1,0 +1,19 @@
+import {useCallback,useEffect,useState} from "react";
+import {Alert,Pressable,SafeAreaView,ScrollView,StyleSheet,Text,View} from "react-native";
+import {router} from "expo-router";
+import {clearSession,readSessionToken} from "../lib/security";
+const API=process.env.EXPO_PUBLIC_API_URL??"http://localhost:4000";
+type Method={id:string;type:string;label:string;assetCode?:string|null;network?:string|null};
+export default function Methods(){
+ const [token,setToken]=useState("");const [items,setItems]=useState<Method[]>([]);
+ const load=useCallback(async()=>{const t=await readSessionToken();if(!t){router.replace("/auth");return}setToken(t);const r=await fetch(`${API}/v1/payment-methods`,{headers:{Authorization:`Bearer ${t}`}});const d=await r.json();if(!r.ok){await clearSession();router.replace("/auth");return}setItems(d.items)},[]);
+ useEffect(()=>{void load()},[load]);
+ const add=async(type:string,assetCode?:string)=>{try{const r=await fetch(`${API}/v1/payment-methods`,{method:"POST",headers:{"Content-Type":"application/json",Authorization:`Bearer ${token}`},body:JSON.stringify({type,assetCode})});const d=await r.json();if(!r.ok)throw new Error(d.error);await load()}catch(e:any){Alert.alert("Could not add method",e.message)}};
+ const remove=async(id:string)=>{try{const r=await fetch(`${API}/v1/payment-methods/${id}`,{method:"DELETE",headers:{Authorization:`Bearer ${token}`}});if(!r.ok)throw new Error("Could not remove method");await load()}catch(e:any){Alert.alert("Could not remove method",e.message)}};
+ const logout=async()=>{await clearSession();router.replace("/auth")};
+ return <SafeAreaView style={s.safe}><ScrollView contentContainerStyle={s.page}><View style={s.row}><Text style={s.brand}>BTA PAY</Text><Pressable onPress={logout}><Text style={s.link}>Sign out</Text></Pressable></View><Text style={s.heading}>Payment methods</Text><Text style={s.note}>Sandbox profiles only. Do not enter card, bank or private-key details.</Text>
+   {items.map(x=><View style={s.card} key={x.id}><View><Text style={s.title}>{x.label}</Text><Text style={s.note}>{x.type}{x.assetCode?` · ${x.assetCode}`:""}{x.network?` · ${x.network}`:""}</Text></View>{x.type!=="BTA"&&<Pressable onPress={()=>remove(x.id)}><Text style={s.link}>Remove</Text></Pressable>}</View>)}
+   <Text style={s.subheading}>Add a demo method</Text><Pressable style={s.button} onPress={()=>add("CARD")}><Text style={s.buttonText}>Demo card</Text></Pressable><Pressable style={s.button} onPress={()=>add("BANK")}><Text style={s.buttonText}>Demo bank</Text></Pressable><Pressable style={s.button} onPress={()=>add("CRYPTO","ETH")}><Text style={s.buttonText}>ETH sandbox method</Text></Pressable><Pressable style={s.buttonAlt} onPress={()=>router.push("/merchant")}><Text style={s.link}>Merchant checkout</Text></Pressable><Pressable style={s.buttonAlt} onPress={()=>router.push("/checkout")}><Text style={s.link}>Pay a checkout token</Text></Pressable>
+ </ScrollView></SafeAreaView>;
+}
+const s=StyleSheet.create({safe:{flex:1,backgroundColor:"#101722"},page:{padding:22,gap:14},row:{flexDirection:"row",justifyContent:"space-between",alignItems:"center"},brand:{fontSize:24,fontWeight:"900",color:"#d0ad68",letterSpacing:2},heading:{fontSize:26,fontWeight:"800",color:"white"},subheading:{fontSize:18,fontWeight:"700",color:"white",marginTop:10},note:{fontSize:12,color:"#98a4b5",lineHeight:18},card:{flexDirection:"row",justifyContent:"space-between",alignItems:"center",backgroundColor:"#1a2636",borderColor:"#354256",borderWidth:1,borderRadius:12,padding:15},title:{color:"white",fontWeight:"700"},button:{backgroundColor:"#c6a45d",padding:14,borderRadius:10,alignItems:"center"},buttonAlt:{borderWidth:1,borderColor:"#64738a",padding:14,borderRadius:10,alignItems:"center"},buttonText:{fontWeight:"800",color:"#101722"},link:{color:"#d8bd83",fontWeight:"700"}});

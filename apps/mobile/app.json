@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "BTA Pay Sandbox",
+    "slug": "bta-pay-sandbox",
+    "scheme": "btapay",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "plugins": ["expo-router", "expo-secure-store"],
+    "experiments": { "typedRoutes": true },
+    "ios": { "bundleIdentifier": "com.bta.pay.sandbox" },
+    "android": { "usesCleartextTraffic": false, "package": "com.bta.pay.sandbox" }
+  }
+}

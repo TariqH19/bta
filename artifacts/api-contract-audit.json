@@ -1,0 +1,24 @@
+{
+  "generatedAt": "2026-11-19T11:12:05.877Z",
+  "scope": "Static AST audit of web/mobile direct fetch calls and local request-helper call sites against Fastify declarations",
+  "apiRouteDeclarations": 127,
+  "frontendApiUsages": 160,
+  "directFetchUsages": 121,
+  "requestHelperUsages": 41,
+  "dynamicPathExpressions": [],
+  "duplicateRouteDeclarations": [],
+  "unmatchedMethodPathUsages": [],
+  "methodMismatches": [],
+  "requestBodyFieldUsagesChecked": 55,
+  "requestBodyFieldMismatches": [],
+  "responseFieldUsageChecks": 95,
+  "responseFieldMismatches": [],
+  "signOutScreensAudited": 10,
+  "signOutRevocationGaps": [],
+  "limitations": [
+    "Checks only statically visible inline request-body keys and direct response-object fields; it does not validate nested schemas, serializer output, runtime values, or conditional branches.",
+    "Does not execute network requests or database operations.",
+    "Dynamic paths are only accepted when their normalized shape matches a declared route; values assembled through arbitrary variables remain review items.",
+    "Authorization correctness and runtime state transitions require integration tests."
+  ]
+}

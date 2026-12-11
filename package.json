@@ -1,0 +1,17 @@
+{
+  "name": "bta-pay-sandbox",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "db:generate": "pnpm --filter api prisma generate",
+    "db:push": "pnpm --filter api prisma db push",
+    "test": "pnpm --filter api test"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}

@@ -1,0 +1,2857 @@
+{
+  "generatedAt": "2026-11-19T11:10:46.933Z",
+  "source": "apps/api/src/server.ts",
+  "routeCount": 127,
+  "limitations": [
+    "Static AST extraction only",
+    "Not OpenAPI",
+    "Runtime schemas/status codes must be verified"
+  ],
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "line": 1317,
+      "access": "Inspect handler / public",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": []
+    },
+    {
+      "method": "GET",
+      "path": "/ready",
+      "line": 1320,
+      "access": "Inspect handler / public",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "database",
+        "mode",
+        "status"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/account/profile",
+      "line": 566,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": []
+    },
+    {
+      "method": "PATCH",
+      "path": "/v1/account/profile",
+      "line": 567,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [
+        {
+          "name": "displayName",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "phone",
+          "optional": true,
+          "type": "string"
+        }
+      ],
+      "responseFields": [
+        "error",
+        "item",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/account/recovery-requests",
+      "line": 578,
+      "access": "Inspect handler / public",
+      "params": [],
+      "query": [],
+      "body": [
+        {
+          "name": "reason",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "responseFields": [
+        "error",
+        "item",
+        "note",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/audit",
+      "line": 697,
+      "access": "AUDIT",
+      "params": [],
+      "query": [
+        {
+          "name": "targetId",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "optional": true,
+          "type": "string"
+        }
+      ],
+      "body": [],
+      "responseFields": [
+        "error",
+        "items"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/admin/business-profiles/:id/review",
+      "line": 526,
+      "access": "CUSTOMERS",
+      "params": [
+        {
+          "name": "id",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "query": [],
+      "body": [
+        {
+          "name": "status",
+          "optional": false,
+          "type": "\"APPROVED\"|\"REJECTED\""
+        }
+      ],
+      "responseFields": [
+        "error",
+        "item"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/business-spend-policies",
+      "line": 651,
+      "access": "BUSINESS_FINANCE",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "items"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/admin/business-spend-policies/:id",
+      "line": 655,
+      "access": "BUSINESS_FINANCE",
+      "params": [
+        {
+          "name": "id",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "query": [],
+      "body": [
+        {
+          "name": "perTransactionLimitMinor",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "dailyLimitMinor",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "approvalThresholdMinor",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "requireApproval",
+          "optional": false,
+          "type": "boolean"
+        }
+      ],
+      "responseFields": [
+        "error",
+        "item",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/cards",
+      "line": 545,
+      "access": "CUSTOMERS",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "items"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/admin/cards/:id/status",
+      "line": 549,
+      "access": "CUSTOMERS",
+      "params": [
+        {
+          "name": "id",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "query": [],
+      "body": [
+        {
+          "name": "status",
+          "optional": false,
+          "type": "\"PARTNER_REQUIRED\"|\"ACTIVE\"|\"FROZEN\"|\"CANCELLED\""
+        }
+      ],
+      "responseFields": [
+        "error",
+        "item",
+        "note",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/compliance/cases",
+      "line": 973,
+      "access": "MONITORING",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "items",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/admin/compliance/cases",
+      "line": 979,
+      "access": "MONITORING",
+      "params": [],
+      "query": [],
+      "body": [
+        {
+          "name": "userId",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "reference",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "severity",
+          "optional": false,
+          "type": "\"LOW\"|\"MEDIUM\"|\"HIGH\"|\"CRITICAL\""
+        },
+        {
+          "name": "summary",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "responseFields": [
+        "error",
+        "item",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/admin/compliance/cases/:id/review",
+      "line": 987,
+      "access": "MONITORING",
+      "params": [
+        {
+          "name": "id",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "query": [],
+      "body": [
+        {
+          "name": "status",
+          "optional": false,
+          "type": "\"INVESTIGATING\"|\"NEEDS_INFORMATION\"|\"ESCALATED\"|\"CLOSED\""
+        },
+        {
+          "name": "reviewerNote",
+          "optional": true,
+          "type": "string"
+        }
+      ],
+      "responseFields": [
+        "error",
+        "item",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/customers/:id",
+      "line": 615,
+      "access": "CUSTOMERS",
+      "params": [
+        {
+          "name": "id",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "error",
+        "item"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/disputes",
+      "line": 908,
+      "access": "MONITORING",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "items"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/admin/disputes/:id/review",
+      "line": 913,
+      "access": "MONITORING",
+      "params": [
+        {
+          "name": "id",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "query": [],
+      "body": [
+        {
+          "name": "status",
+          "optional": false,
+          "type": "\"UNDER_REVIEW\"|\"NEEDS_INFORMATION\"|\"ACCEPTED\"|\"REJECTED\"|\"CLOSED\""
+        },
+        {
+          "name": "reviewerNote",
+          "optional": true,
+          "type": "string"
+        }
+      ],
+      "responseFields": [
+        "dispute",
+        "error",
+        "note",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/finance/audit",
+      "line": 1085,
+      "access": "AUDIT",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "items",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/finance/daily",
+      "line": 1090,
+      "access": "BUSINESS_FINANCE",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "days",
+        "error",
+        "note",
+        "period",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/finance/daily.csv",
+      "line": 1110,
+      "access": "BUSINESS_FINANCE",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "error"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/finance/ledger",
+      "line": 1007,
+      "access": "BUSINESS_FINANCE",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "error",
+        "items",
+        "period",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/finance/reconciliation",
+      "line": 1013,
+      "access": "BUSINESS_FINANCE",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "capturedCount",
+        "currency",
+        "error",
+        "exceptions",
+        "grossMinor",
+        "netMinor",
+        "note",
+        "paymentCount",
+        "period",
+        "refundCount",
+        "refundsMinor",
+        "sandbox",
+        "summary",
+        "unresolvedCount"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/finance/reconciliation.csv",
+      "line": 1143,
+      "access": "BUSINESS_FINANCE",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "error"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/finance/reconciliation/batches",
+      "line": 1061,
+      "access": "BUSINESS_FINANCE",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "items",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/admin/finance/reconciliation/run",
+      "line": 1036,
+      "access": "BUSINESS_FINANCE",
+      "params": [],
+      "query": [],
+      "body": [
+        {
+          "name": "start",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "end",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "responseFields": [
+        "batch",
+        "capturedCount",
+        "currency",
+        "error",
+        "exceptions",
+        "grossMinor",
+        "netMinor",
+        "note",
+        "paymentCount",
+        "refundCount",
+        "refundsMinor",
+        "sandbox",
+        "unresolvedCount"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/finance/settlements",
+      "line": 1065,
+      "access": "BUSINESS_FINANCE",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "items",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/admin/finance/settlements/:id/status",
+      "line": 1129,
+      "access": "BUSINESS_FINANCE",
+      "params": [
+        {
+          "name": "id",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "query": [],
+      "body": [
+        {
+          "name": "status",
+          "optional": false,
+          "type": "\"APPROVED_FOR_TEST\"|\"MARKED_PAID_IN_TEST\"|\"CANCELLED\""
+        }
+      ],
+      "responseFields": [
+        "error",
+        "item",
+        "note",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/admin/finance/settlements/simulate",
+      "line": 1069,
+      "access": "BUSINESS_FINANCE",
+      "params": [],
+      "query": [],
+      "body": [
+        {
+          "name": "start",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "end",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "currency",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "feeBasisPoints",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "destinationLabel",
+          "optional": true,
+          "type": "string"
+        }
+      ],
+      "responseFields": [
+        "error",
+        "item",
+        "note",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/kyc/cases",
+      "line": 244,
+      "access": "CUSTOMERS",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "items",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/admin/kyc/cases/:id/review",
+      "line": 250,
+      "access": "CUSTOMERS",
+      "params": [
+        {
+          "name": "id",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "query": [],
+      "body": [
+        {
+          "name": "status",
+          "optional": false,
+          "type": "\"UNDER_REVIEW\"|\"NEEDS_INFORMATION\"|\"APPROVED\"|\"REJECTED\""
+        },
+        {
+          "name": "reviewerNote",
+          "optional": true,
+          "type": "string"
+        }
+      ],
+      "responseFields": [
+        "error",
+        "item",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/merchant-profiles",
+      "line": 927,
+      "access": "BUSINESS_FINANCE",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": []
+    },
+    {
+      "method": "POST",
+      "path": "/v1/admin/merchant-profiles/:id/status",
+      "line": 931,
+      "access": "BUSINESS_FINANCE",
+      "params": [
+        {
+          "name": "id",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "query": [],
+      "body": [
+        {
+          "name": "status",
+          "optional": false,
+          "type": "\"ACTIVE\"|\"SUSPENDED\"|\"PENDING_REVIEW\""
+        }
+      ],
+      "responseFields": [
+        "error",
+        "merchant",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/monitoring/alerts",
+      "line": 629,
+      "access": "MONITORING",
+      "params": [],
+      "query": [
+        {
+          "name": "minAmountMinor",
+          "optional": true,
+          "type": "string"
+        }
+      ],
+      "body": [],
+      "responseFields": [
+        "items",
+        "note",
+        "sandbox",
+        "thresholdMinor"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/overview",
+      "line": 480,
+      "access": "MONITORING",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "metrics",
+        "recentBusinesses",
+        "recentTransactions",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/recovery-requests",
+      "line": 586,
+      "access": "RECOVERY",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": []
+    },
+    {
+      "method": "POST",
+      "path": "/v1/admin/recovery-requests/:id/review",
+      "line": 589,
+      "access": "RECOVERY",
+      "params": [
+        {
+          "name": "id",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "query": [],
+      "body": [
+        {
+          "name": "status",
+          "optional": false,
+          "type": "\"APPROVED\"|\"REJECTED\""
+        },
+        {
+          "name": "reviewerNote",
+          "optional": true,
+          "type": "string"
+        }
+      ],
+      "responseFields": [
+        "error",
+        "item",
+        "note",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/refunds",
+      "line": 938,
+      "access": "BUSINESS_FINANCE",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "items"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/admin/refunds/:id/review",
+      "line": 943,
+      "access": "BUSINESS_FINANCE",
+      "params": [
+        {
+          "name": "id",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "query": [],
+      "body": [
+        {
+          "name": "status",
+          "optional": false,
+          "type": "\"APPROVED\"|\"REJECTED\""
+        }
+      ],
+      "responseFields": [
+        "error",
+        "note",
+        "sandbox",
+        "status"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/roles",
+      "line": 667,
+      "access": "ROLE_MANAGEMENT",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "items",
+        "roles"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/admin/roles/:id",
+      "line": 671,
+      "access": "ROLE_MANAGEMENT",
+      "params": [
+        {
+          "name": "id",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "query": [],
+      "body": [
+        {
+          "name": "role",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "responseFields": [
+        "error",
+        "item"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/support/tickets",
+      "line": 353,
+      "access": "SUPPORT",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "items",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/admin/support/tickets/:id/reply",
+      "line": 357,
+      "access": "SUPPORT",
+      "params": [
+        {
+          "name": "id",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "query": [],
+      "body": [
+        {
+          "name": "message",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "status",
+          "optional": true,
+          "type": "\"WAITING_ON_CUSTOMER\"|\"RESOLVED\"|\"CLOSED\""
+        }
+      ],
+      "responseFields": [
+        "error",
+        "message",
+        "sandbox",
+        "ticket"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/transactions",
+      "line": 498,
+      "access": "AUDIT",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "items"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/admin/users",
+      "line": 493,
+      "access": "CUSTOMERS",
+      "params": [],
+      "query": [
+        {
+          "name": "q",
+          "optional": true,
+          "type": "string"
+        }
+      ],
+      "body": [],
+      "responseFields": [
+        "items"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/admin/users/:id/status",
+      "line": 502,
+      "access": "CUSTOMERS",
+      "params": [
+        {
+          "name": "id",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "query": [],
+      "body": [
+        {
+          "name": "status",
+          "optional": false,
+          "type": "\"ACTIVE\"|\"RESTRICTED\"|\"CLOSED\""
+        }
+      ],
+      "responseFields": [
+        "error",
+        "item"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/auth/login",
+      "line": 1363,
+      "access": "Inspect handler / public",
+      "params": [],
+      "query": [],
+      "body": [
+        {
+          "name": "identifier",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "password",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "deviceId",
+          "optional": true,
+          "type": "string"
+        }
+      ],
+      "responseFields": [
+        "error",
+        "token",
+        "user"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/auth/register",
+      "line": 1330,
+      "access": "Inspect handler / public",
+      "params": [],
+      "query": [],
+      "body": [
+        {
+          "name": "email",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "username",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "displayName",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "phone",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "password",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "deviceId",
+          "optional": true,
+          "type": "string"
+        }
+      ],
+      "responseFields": [
+        "error",
+        "token",
+        "user"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/business/expenses",
+      "line": 1178,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "error",
+        "items",
+        "role",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/business/expenses",
+      "line": 1184,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [
+        {
+          "name": "vendor",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "amountMinor",
+          "optional": false,
+          "type": "string|number"
+        },
+        {
+          "name": "currency",
+          "optional": false,
+          "type": "\"EUR\"|\"USD\"|\"GBP\""
+        },
+        {
+          "name": "expenseDate",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "receiptReference",
+          "optional": true,
+          "type": "string"
+        }
+      ],
+      "responseFields": [
+        "error",
+        "item",
+        "note",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/business/expenses/:id/review",
+      "line": 1224,
+      "access": "Authenticated bearer",
+      "params": [
+        {
+          "name": "id",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "query": [],
+      "body": [
+        {
+          "name": "status",
+          "optional": false,
+          "type": "\"APPROVED\"|\"REJECTED\"|\"REIMBURSED_IN_TEST\""
+        },
+        {
+          "name": "reviewerNote",
+          "optional": true,
+          "type": "string"
+        }
+      ],
+      "responseFields": [
+        "error",
+        "item",
+        "note",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/business/finance/statement.csv",
+      "line": 1301,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "error"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/business/finance/summary",
+      "line": 1268,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "balances",
+        "businessName",
+        "currency",
+        "error",
+        "grossCapturedMinor",
+        "merchantStatus",
+        "netAfterRefundsMinor",
+        "note",
+        "payments",
+        "payouts",
+        "pendingPayments",
+        "refundedMinor",
+        "reportingWindow",
+        "role",
+        "sandbox",
+        "successfulPayments",
+        "totals"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/business/profile",
+      "line": 372,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "profile",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/business/profile",
+      "line": 376,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [
+        {
+          "name": "legalName",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "tradingName",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "registrationCountry",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "companyNumber",
+          "optional": true,
+          "type": "string"
+        }
+      ],
+      "responseFields": [
+        "error",
+        "note",
+        "profile",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/business/team",
+      "line": 402,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "canManage",
+        "currentRole",
+        "error",
+        "invites",
+        "members",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/business/team/:id/status",
+      "line": 466,
+      "access": "Authenticated bearer",
+      "params": [
+        {
+          "name": "id",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "query": [],
+      "body": [
+        {
+          "name": "status",
+          "optional": false,
+          "type": "\"SUSPENDED\""
+        }
+      ],
+      "responseFields": [
+        "error",
+        "member",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/business/team/accept",
+      "line": 434,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [
+        {
+          "name": "inviteToken",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "responseFields": [
+        "businessName",
+        "error",
+        "membership",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/business/team/invites",
+      "line": 416,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [
+        {
+          "name": "email",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "role",
+          "optional": false,
+          "type": "\"ADMIN\"|\"FINANCE\"|\"VIEWER\""
+        }
+      ],
+      "responseFields": [
+        "error",
+        "invite",
+        "inviteToken",
+        "note",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/business/team/invites/:id",
+      "line": 457,
+      "access": "Authenticated bearer",
+      "params": [
+        {
+          "name": "id",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "error",
+        "invite",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/cards",
+      "line": 281,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "items",
+        "notice",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/v1/cards/:id/controls",
+      "line": 297,
+      "access": "Authenticated bearer",
+      "params": [
+        {
+          "name": "id",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "query": [],
+      "body": [
+        {
+          "name": "dailyLimitMinor",
+          "optional": true,
+          "type": "string|null"
+        },
+        {
+          "name": "onlineEnabled",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "internationalEnabled",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "allowedCategories",
+          "optional": true,
+          "type": "string[]"
+        }
+      ],
+      "responseFields": [
+        "error",
+        "item",
+        "note",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/cards/:id/status",
+      "line": 309,
+      "access": "Authenticated bearer",
+      "params": [
+        {
+          "name": "id",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "query": [],
+      "body": [
+        {
+          "name": "action",
+          "optional": false,
+          "type": "\"FREEZE\"|\"UNFREEZE\"|\"CANCEL\""
+        }
+      ],
+      "responseFields": [
+        "error",
+        "item",
+        "note",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/cards/request",
+      "line": 285,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [
+        {
+          "name": "productType",
+          "optional": false,
+          "type": "\"VIRTUAL\"|\"PHYSICAL\""
+        },
+        {
+          "name": "network",
+          "optional": false,
+          "type": "\"VISA\"|\"MASTERCARD\""
+        },
+        {
+          "name": "cardholder",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "label",
+          "optional": true,
+          "type": "string"
+        }
+      ],
+      "responseFields": [
+        "error",
+        "item",
+        "note",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/checkout/return/:token",
+      "line": 1747,
+      "access": "Inspect handler / public",
+      "params": [
+        {
+          "name": "token",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "query": [],
+      "body": [
+        {
+          "name": "outcome",
+          "optional": false,
+          "type": "\"success\"|\"cancel\""
+        }
+      ],
+      "responseFields": [
+        "error",
+        "returnUrl",
+        "sandbox",
+        "status"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/checkout/sessions",
+      "line": 1759,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "items",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/checkout/sessions",
+      "line": 1738,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [
+        {
+          "name": "merchantName",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "amountMinor",
+          "optional": false,
+          "type": "string|number"
+        },
+        {
+          "name": "currency",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "successUrl",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "cancelUrl",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "responseFields": [
+        "acceleratedCheckout",
+        "checkoutUrl",
+        "error",
+        "expressCheckout",
+        "sandbox",
+        "session"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/connections",
+      "line": 1681,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "items",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/connections/:id",
+      "line": 1732,
+      "access": "Inspect handler / public",
+      "params": [
+        {
+          "name": "id",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "error",
+        "note",
+        "sandbox",
+        "status"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/connections/:id",
+      "line": 1685,
+      "access": "Authenticated bearer",
+      "params": [
+        {
+          "name": "id",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "error",
+        "item",
+        "note",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/connections/:id/sync",
+      "line": 1690,
+      "access": "Inspect handler / public",
+      "params": [
+        {
+          "name": "id",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "error",
+        "item",
+        "note",
+        "sandbox",
+        "synced"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/connections/sandbox",
+      "line": 1699,
+      "access": "Inspect handler / public",
+      "params": [],
+      "query": [],
+      "body": [
+        {
+          "name": "kind",
+          "optional": false,
+          "type": "\"BANK\"|\"CRYPTO_WALLET\""
+        },
+        {
+          "name": "provider",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "displayName",
+          "optional": true,
+          "type": "string"
+        }
+      ],
+      "responseFields": [
+        "error",
+        "existing",
+        "item",
+        "note",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/crypto/wallets",
+      "line": 1641,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "custodyNotice",
+        "items",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/crypto/wallets/:id/revoke",
+      "line": 1645,
+      "access": "Authenticated bearer",
+      "params": [
+        {
+          "name": "id",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "error",
+        "note",
+        "sandbox",
+        "status"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/crypto/wallets/external/sandbox",
+      "line": 1665,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [
+        {
+          "name": "network",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "provider",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "displayName",
+          "optional": true,
+          "type": "string"
+        }
+      ],
+      "responseFields": [
+        "error",
+        "item",
+        "note",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/crypto/wallets/hosted/sandbox",
+      "line": 1651,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [
+        {
+          "name": "network",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "displayName",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "custodyMode",
+          "optional": true,
+          "type": "\"MPC\"|\"HARDWARE_BACKED\""
+        }
+      ],
+      "responseFields": [
+        "error",
+        "item",
+        "note",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/integrations/catalog",
+      "line": 1623,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "configuration",
+        "mode",
+        "productionIntegrationsEnabled",
+        "providers",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/integrations/crypto/testnet/:address",
+      "line": 1600,
+      "access": "Inspect handler / public",
+      "params": [
+        {
+          "name": "address",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "query": [
+        {
+          "name": "network",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "cursor",
+          "optional": true,
+          "type": "string"
+        }
+      ],
+      "body": [],
+      "responseFields": [
+        "balances",
+        "error",
+        "nextCursor",
+        "note",
+        "provider",
+        "readOnly",
+        "reason",
+        "sandbox",
+        "transactions"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/integrations/status",
+      "line": 1590,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "backgroundExternalCallsEnabled",
+        "readOnlyOnly",
+        "secretsExposed",
+        "userInitiatedExternalReadCallsEnabled"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/kyc/case",
+      "line": 225,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "item",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/kyc/case",
+      "line": 229,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [
+        {
+          "name": "customerType",
+          "optional": false,
+          "type": "\"PERSONAL\"|\"BUSINESS\""
+        },
+        {
+          "name": "legalName",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "dateOfBirth",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "countryCode",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "addressLine1",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "addressLine2",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "city",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "postalCode",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "businessName",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "companyNumber",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "verificationChecklist",
+          "optional": true,
+          "type": "Record<string,boolean>"
+        }
+      ],
+      "responseFields": [
+        "error",
+        "item",
+        "note",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/me",
+      "line": 1451,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "error"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/merchant/checkout-sessions",
+      "line": 757,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [
+        {
+          "name": "amountMinor",
+          "optional": false,
+          "type": "string|number"
+        },
+        {
+          "name": "currency",
+          "optional": false,
+          "type": "\"EUR\"|\"USD\"|\"GBP\""
+        },
+        {
+          "name": "description",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "responseFields": [
+        "checkoutPath",
+        "checkoutUrl",
+        "error",
+        "note",
+        "payment",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/merchant/invoices",
+      "line": 821,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "error",
+        "items",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/merchant/payments",
+      "line": 830,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "error",
+        "items",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/merchant/payments/:id/refunds",
+      "line": 855,
+      "access": "Authenticated bearer",
+      "params": [
+        {
+          "name": "id",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "query": [],
+      "body": [
+        {
+          "name": "amountMinor",
+          "optional": true,
+          "type": "string|number"
+        },
+        {
+          "name": "reason",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "responseFields": [
+        "error",
+        "note",
+        "refund",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/merchant/payments/:id/simulate-success",
+      "line": 842,
+      "access": "Authenticated bearer",
+      "params": [
+        {
+          "name": "id",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "error",
+        "note",
+        "payment",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/merchant/profile",
+      "line": 737,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "error",
+        "profile",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/merchant/profile",
+      "line": 744,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [
+        {
+          "name": "publicName",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "responseFields": [
+        "error",
+        "note",
+        "profile",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/merchant/subscription-plans",
+      "line": 1771,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "error",
+        "items",
+        "merchantId",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/merchant/subscription-plans",
+      "line": 1779,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [
+        {
+          "name": "name",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "amountMinor",
+          "optional": false,
+          "type": "string|number"
+        },
+        {
+          "name": "currency",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "interval",
+          "optional": false,
+          "type": "\"week\"|\"month\"|\"year\""
+        }
+      ],
+      "responseFields": [
+        "error",
+        "item",
+        "note",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/v1/merchant/subscription-plans/:id",
+      "line": 1792,
+      "access": "Authenticated bearer",
+      "params": [
+        {
+          "name": "id",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "query": [],
+      "body": [
+        {
+          "name": "active",
+          "optional": false,
+          "type": "boolean"
+        }
+      ],
+      "responseFields": [
+        "error",
+        "item",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/notifications",
+      "line": 263,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "items",
+        "unreadCount"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/notifications/:id/read",
+      "line": 267,
+      "access": "Authenticated bearer",
+      "params": [
+        {
+          "name": "id",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "error",
+        "ok"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/notifications/preferences",
+      "line": 1428,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "preferences"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/v1/notifications/preferences",
+      "line": 1436,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "error",
+        "preferences"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/notifications/read-all",
+      "line": 275,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "ok",
+        "updated"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/passkeys/authenticate/options",
+      "line": 156,
+      "access": "Inspect handler / public",
+      "params": [],
+      "query": [],
+      "body": [
+        {
+          "name": "identifier",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "deviceId",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "responseFields": [
+        "error",
+        "options",
+        "userId"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/passkeys/authenticate/verify",
+      "line": 169,
+      "access": "Inspect handler / public",
+      "params": [],
+      "query": [],
+      "body": [
+        {
+          "name": "userId",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "deviceId",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "response",
+          "optional": false,
+          "type": "any"
+        }
+      ],
+      "responseFields": [
+        "error",
+        "token",
+        "user",
+        "verified"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/passkeys/register/options",
+      "line": 124,
+      "access": "Inspect handler / public",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "error"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/passkeys/register/verify",
+      "line": 139,
+      "access": "Inspect handler / public",
+      "params": [],
+      "query": [],
+      "body": [
+        {
+          "name": "response",
+          "optional": false,
+          "type": "any"
+        }
+      ],
+      "responseFields": [
+        "error",
+        "verified"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/passkeys/status",
+      "line": 119,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "configured",
+        "credentialCount",
+        "enabled",
+        "reason"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/public/checkout/:id",
+      "line": 789,
+      "access": "Inspect handler / public",
+      "params": [
+        {
+          "name": "id",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "checkout",
+        "error",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/public/checkout/:id/disputes",
+      "line": 883,
+      "access": "Inspect handler / public",
+      "params": [
+        {
+          "name": "id",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "query": [],
+      "body": [
+        {
+          "name": "token",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "customerName",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "customerEmail",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "reason",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "evidenceSummary",
+          "optional": true,
+          "type": "string"
+        }
+      ],
+      "responseFields": [
+        "dispute",
+        "error",
+        "note",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/public/checkout/:id/receipt",
+      "line": 811,
+      "access": "Inspect handler / public",
+      "params": [
+        {
+          "name": "id",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "query": [],
+      "body": [
+        {
+          "name": "token",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "responseFields": [
+        "error",
+        "note",
+        "receipt",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/public/checkout/:id/simulate",
+      "line": 799,
+      "access": "Inspect handler / public",
+      "params": [
+        {
+          "name": "id",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "error",
+        "note",
+        "payment",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/public/subscription-plans/:merchantId",
+      "line": 1803,
+      "access": "Inspect handler / public",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "error",
+        "items",
+        "merchantName",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/savings/pots",
+      "line": 1553,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "items",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/savings/pots",
+      "line": 1557,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [
+        {
+          "name": "name",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "currency",
+          "optional": false,
+          "type": "\"EUR\"|\"USD\"|\"GBP\""
+        },
+        {
+          "name": "targetMinor",
+          "optional": true,
+          "type": "string|number"
+        }
+      ],
+      "responseFields": [
+        "error",
+        "item",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/savings/pots/:id/adjust",
+      "line": 1568,
+      "access": "Authenticated bearer",
+      "params": [
+        {
+          "name": "id",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "query": [],
+      "body": [
+        {
+          "name": "amountMinor",
+          "optional": false,
+          "type": "string|number"
+        },
+        {
+          "name": "direction",
+          "optional": false,
+          "type": "\"ADD\"|\"REMOVE\""
+        }
+      ],
+      "responseFields": [
+        "error",
+        "item",
+        "note",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/savings/pots/:id/archive",
+      "line": 1582,
+      "access": "Authenticated bearer",
+      "params": [
+        {
+          "name": "id",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "error",
+        "ok",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/security/centre",
+      "line": 1400,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "error",
+        "events",
+        "sessions",
+        "trustedDeviceId"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/security/logout",
+      "line": 1419,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "ok"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/security/revoke-other-devices",
+      "line": 1410,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "note",
+        "ok"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/subscriptions",
+      "line": 1826,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "items",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/subscriptions",
+      "line": 1817,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [
+        {
+          "name": "merchantName",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "amountMinor",
+          "optional": false,
+          "type": "string|number"
+        },
+        {
+          "name": "currency",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "interval",
+          "optional": false,
+          "type": "\"week\"|\"month\"|\"year\""
+        }
+      ],
+      "responseFields": [
+        "error",
+        "item",
+        "note",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/v1/subscriptions/:id",
+      "line": 1830,
+      "access": "Authenticated bearer",
+      "params": [
+        {
+          "name": "id",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "query": [],
+      "body": [
+        {
+          "name": "action",
+          "optional": false,
+          "type": "\"pause\"|\"resume\"|\"cancel\""
+        }
+      ],
+      "responseFields": [
+        "error",
+        "item",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/subscriptions/:id/simulate-renewal",
+      "line": 1844,
+      "access": "Authenticated bearer",
+      "params": [
+        {
+          "name": "id",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "query": [],
+      "body": [
+        {
+          "name": "outcome",
+          "optional": false,
+          "type": "\"success\"|\"failed\""
+        }
+      ],
+      "responseFields": [
+        "billing",
+        "error",
+        "item",
+        "note",
+        "sandbox",
+        "updated"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/subscriptions/enrol",
+      "line": 1809,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [
+        {
+          "name": "planId",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "responseFields": [
+        "error",
+        "item",
+        "note",
+        "plan",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/support/tickets",
+      "line": 329,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "items",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/support/tickets",
+      "line": 333,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [
+        {
+          "name": "subject",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "message",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "responseFields": [
+        "error",
+        "item",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/support/tickets/:id/messages",
+      "line": 341,
+      "access": "Authenticated bearer",
+      "params": [
+        {
+          "name": "id",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "query": [],
+      "body": [
+        {
+          "name": "message",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "responseFields": [
+        "error",
+        "message",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/transfers",
+      "line": 1499,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [
+        {
+          "name": "recipient",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "amountMinor",
+          "optional": false,
+          "type": "string|number"
+        },
+        {
+          "name": "currency",
+          "optional": false,
+          "type": "\"EUR\"|\"USD\"|\"GBP\""
+        },
+        {
+          "name": "idempotencyKey",
+          "optional": false,
+          "type": "string"
+        }
+      ],
+      "responseFields": [
+        "error",
+        "id",
+        "message",
+        "replayed",
+        "status"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/wallet-provisioning",
+      "line": 1868,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "applePay",
+        "googleWallet",
+        "records",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/wallet-provisioning/request",
+      "line": 1872,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [
+        {
+          "name": "network",
+          "optional": false,
+          "type": "\"APPLE_PAY\"|\"GOOGLE_WALLET\""
+        }
+      ],
+      "responseFields": [
+        "error",
+        "item",
+        "note",
+        "sandbox"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/wallet/statement.csv",
+      "line": 1488,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": []
+    },
+    {
+      "method": "GET",
+      "path": "/v1/wallet/summary",
+      "line": 1457,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "balances",
+        "crypto",
+        "displayName",
+        "recentActivity",
+        "userId"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/wallet/transactions",
+      "line": 1477,
+      "access": "Authenticated bearer",
+      "params": [],
+      "query": [],
+      "body": [],
+      "responseFields": [
+        "items",
+        "limit",
+        "note",
+        "page",
+        "pages",
+        "sandbox",
+        "total"
+      ]
+    }
+  ]
+}

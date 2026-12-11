@@ -1,0 +1,43 @@
+{
+  "generatedAt": "2026-11-19T11:12:05.069Z",
+  "source": "apps/api/prisma/schema.prisma",
+  "checks": [
+    {
+      "model": "User",
+      "fields": [
+        "createdAt"
+      ],
+      "reason": "Admin customer list sorts newest users first.",
+      "status": "PASS"
+    },
+    {
+      "model": "LedgerTransaction",
+      "fields": [
+        "createdAt"
+      ],
+      "reason": "Admin transaction list and dashboard recent activity sort by creation time.",
+      "status": "PASS"
+    },
+    {
+      "model": "FinancialLedgerEvent",
+      "fields": [
+        "createdAt"
+      ],
+      "reason": "Finance event period queries filter and sort by creation time.",
+      "status": "PASS"
+    },
+    {
+      "model": "SupportTicket",
+      "fields": [
+        "updatedAt"
+      ],
+      "reason": "Support queue sorts tickets by most recently updated.",
+      "status": "PASS"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0
+  },
+  "limitation": "Static schema policy check only. It does not inspect deployed MongoDB indexes, query plans, data volume, or production latency."
+}

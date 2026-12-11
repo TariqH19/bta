@@ -1,0 +1,45 @@
+{
+  "generatedAt": "2026-11-19T11:12:05.126Z",
+  "scope": "Static source audit only; does not connect to MongoDB or prove runtime transaction behavior.",
+  "checks": [
+    {
+      "name": "MongoDB datasource",
+      "status": "PASS",
+      "detail": "Prisma datasource must remain MongoDB."
+    },
+    {
+      "name": "No relational isolation-level override",
+      "status": "PASS",
+      "detail": "MongoDB transactions must not receive a relational isolationLevel override."
+    },
+    {
+      "name": "Transfer uses interactive transaction",
+      "status": "PASS",
+      "detail": "The transfer workflow must execute within a Prisma interactive transaction."
+    },
+    {
+      "name": "Idempotency checked in transaction",
+      "status": "PASS",
+      "detail": "The scoped idempotency lookup must be inside the transaction."
+    },
+    {
+      "name": "Sender debit is conditional",
+      "status": "PASS",
+      "detail": "The sender debit must atomically require sufficient balance."
+    },
+    {
+      "name": "Receiver credit is transactional",
+      "status": "PASS",
+      "detail": "The receiver credit must use the transaction client."
+    },
+    {
+      "name": "Ledger posting is transactional and balanced",
+      "status": "PASS",
+      "detail": "Ledger creation and double-entry validation must remain inside the same transaction."
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 0
+  }
+}

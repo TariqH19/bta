@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider     = "mongodb"
+  relationMode = "prisma"
+  url          = env("DATABASE_URL")
+}
+
+enum PaymentMethodType {
+  BTA
+  CARD
+  BANK
+  CRYPTO
+}
+
+enum CheckoutStatus {
+  PENDING
+  SUCCEEDED
+  CANCELLED
+}
+
+model User {
+  id             String            @id @default(cuid()) @map("_id")
+  email          String            @unique
+  username       String            @unique
+  displayName    String
+  passwordHash   String
+  createdAt      DateTime          @default(now())
+  paymentMethods PaymentMethod[]
+  merchant       MerchantProfile?
+  checkouts      CheckoutSession[]
+}
+
+model PaymentMethod {
+  id        String            @id @default(cuid()) @map("_id")
+  userId    String
+  type      PaymentMethodType
+  label     String
+  assetCode String?
+  network   String?
+  active    Boolean           @default(true)
+  createdAt DateTime          @default(now())
+  user      User              @relation(fields: [userId], references: [id])
+  checkouts CheckoutSession[]
+
+  @@index([userId, active, createdAt])
+}
+
+model MerchantProfile {
+  id        String            @id @default(cuid()) @map("_id")
+  userId    String            @unique
+  name      String
+  createdAt DateTime          @default(now())
+  user      User              @relation(fields: [userId], references: [id])
+  checkouts CheckoutSession[]
+}
+
+model CheckoutSession {
+  id                String             @id @default(cuid()) @map("_id")
+  token             String             @unique
+  reference         String             @unique
+  merchantProfileId String
+  buyerUserId       String?
+  paymentMethodId   String?
+  amountMinor       BigInt
+  currency          String
+  description       String
+  status            CheckoutStatus     @default(PENDING)
+  methodType        PaymentMethodType?
+  methodLabel       String?
+  createdAt         DateTime           @default(now())
+  completedAt       DateTime?
+  merchant          MerchantProfile    @relation(fields: [merchantProfileId], references: [id])
+  buyer             User?              @relation(fields: [buyerUserId], references: [id])
+  paymentMethod     PaymentMethod?     @relation(fields: [paymentMethodId], references: [id])
+
+  @@index([merchantProfileId, createdAt])
+  @@index([status, createdAt])
+}

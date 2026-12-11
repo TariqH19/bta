@@ -1,0 +1,82 @@
+{
+  "generatedAt": "2026-11-19T11:00:47.706Z",
+  "host": {
+    "platform": "linux",
+    "arch": "x64",
+    "node": "v22.16.0"
+  },
+  "scope": "Environment and release-prerequisite preflight only; not a build or runtime test.",
+  "checks": [
+    {
+      "name": "Node.js",
+      "status": "PASS",
+      "detail": "Detected v22.16.0; Node.js 20 or newer is required."
+    },
+    {
+      "name": "pnpm",
+      "status": "BLOCKED",
+      "detail": "Required package manager: pnpm@9.15.0."
+    },
+    {
+      "name": "Dependency lockfile",
+      "status": "BLOCKED",
+      "detail": "No package-manager lockfile is included. Generate and commit pnpm-lock.yaml on a network-enabled development machine before release."
+    },
+    {
+      "name": "Workspace dependencies",
+      "status": "BLOCKED",
+      "detail": "0/4 representative package-local dependencies resolve (API Fastify, Web Next.js, Mobile Expo, API Prisma CLI)."
+    },
+    {
+      "name": "Docker engine",
+      "status": "BLOCKED",
+      "detail": "Docker CLI/engine is not available in this environment."
+    },
+    {
+      "name": "MongoDB shell",
+      "status": "BLOCKED",
+      "detail": "mongosh is not available; MongoDB replica-set readiness cannot be checked."
+    },
+    {
+      "name": "Prisma schema file",
+      "status": "PASS",
+      "detail": "MongoDB Prisma schema is present; CLI validation and client generation still need installed dependencies."
+    },
+    {
+      "name": "Environment template: apps/api/.env.example",
+      "status": "PASS",
+      "detail": "Template present; copy and configure locally. No secrets should be committed."
+    },
+    {
+      "name": "Environment template: apps/web/.env.example",
+      "status": "PASS",
+      "detail": "Template present; copy and configure locally. No secrets should be committed."
+    },
+    {
+      "name": "Environment template: apps/mobile/.env.example",
+      "status": "PASS",
+      "detail": "Template present; copy and configure locally. No secrets should be committed."
+    },
+    {
+      "name": "Local environment files",
+      "status": "INFO",
+      "detail": "No local .env files detected; this is expected for a clean source archive."
+    },
+    {
+      "name": "MongoDB replica-set compose file",
+      "status": "PASS",
+      "detail": "docker-compose.yml is present; start and verify it locally."
+    },
+    {
+      "name": "AIB provider adapter",
+      "status": "PENDING",
+      "detail": "AIB is selected and guarded, but no provider adapter is implemented. Current approved specification and sandbox onboarding are required."
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "blocked": 5,
+    "pending": 1,
+    "info": 1
+  }
+}
